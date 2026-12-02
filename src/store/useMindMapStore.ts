@@ -17,6 +17,7 @@ import {
   toggleCollapseNode,
   updateLayoutConfig,
   updateNodeBranchColor,
+  updateNodesBranchColorBatch,
   updateNodesStyleBatch,
   updateNodeStyle as updateNodeStyleOp,
   updateThemeConfig,
@@ -127,6 +128,7 @@ export interface MindMapStoreState {
   setNodesStyle: (nodeIds: NodeId[], partial: Partial<NodeStyle>) => void;
   resetNodeStyle: (nodeId: NodeId) => void;
   setNodeBranchColor: (nodeId: NodeId, color: string) => void;
+  setNodesBranchColor: (nodeIds: NodeId[], color: string) => void;
 }
 
 const EMPTY_HISTORY: HistoryState = { past: [], future: [] };
@@ -316,6 +318,11 @@ export const useMindMapStore = create<MindMapStoreState>((set, get) => ({
 
   setNodeBranchColor: (nodeId, color) => {
     const next = updateNodeBranchColor(get().doc, nodeId, color);
+    get().commitDocument(next);
+  },
+
+  setNodesBranchColor: (nodeIds, color) => {
+    const next = updateNodesBranchColorBatch(get().doc, nodeIds, color);
     get().commitDocument(next);
   },
 }));

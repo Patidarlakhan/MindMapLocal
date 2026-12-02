@@ -8,6 +8,7 @@ import { ExportDialog } from './components/dialogs/ExportDialog';
 import { SuggestIdeasPopover } from './components/dialogs/SuggestIdeasPopover';
 import { AppLayout } from './components/layout/AppLayout';
 import { computeLayout } from './engine/layout/layoutEngine';
+import { resolveBranchColor } from './engine/treeOps';
 import { centerViewportAtWorldPoint } from './engine/viewportMath';
 import { useAutosave } from './hooks/useAutosave';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
@@ -25,16 +26,22 @@ export function App() {
 
   const { saveStatus, flushSave } = useAutosave();
 
-  const themeMode = useMindMapStore((s) => s.doc.theme.mode);
-  const rootId = useMindMapStore((s) => s.doc.rootId);
+  const doc = useMindMapStore((s) => s.doc);
+  const themeMode = doc.theme.mode;
+  const rootId = doc.rootId;
   const canUndo = useMindMapStore((s) => s.history.past.length > 0);
   const canRedo = useMindMapStore((s) => s.history.future.length > 0);
   const undo = useMindMapStore((s) => s.undo);
   const redo = useMindMapStore((s) => s.redo);
   const addChild = useMindMapStore((s) => s.addChild);
   const addSibling = useMindMapStore((s) => s.addSibling);
+  const deleteNode = useMindMapStore((s) => s.deleteNode);
+  const deleteNodes = useMindMapStore((s) => s.deleteNodes);
+  const setNodeBranchColor = useMindMapStore((s) => s.setNodeBranchColor);
+  const setNodesBranchColor = useMindMapStore((s) => s.setNodesBranchColor);
   const expandPathToNode = useMindMapStore((s) => s.expandPathToNode);
 
+  const selectedNodeIds = useUIStore((s) => s.selectedNodeIds);
   const primarySelectedId = useUIStore((s) => s.primarySelectedId);
   const linkingFromId = useUIStore((s) => s.linkingFromId);
   const activePopover = useUIStore((s) => s.activePopover);
@@ -68,6 +75,13 @@ export function App() {
 
   const hasSelection = primarySelectedId !== null;
   const canAddSibling = hasSelection && primarySelectedId !== rootId;
+  const canDelete = selectedNodeIds.some((id) => id !== rootId);
+
+  const selectedColor = primarySelectedId
+    ? primarySelectedId === rootId
+      ? doc.nodes[rootId]?.style?.borderColor ?? '#eab308'
+      : resolveBranchColor(doc, primarySelectedId)
+    : undefined;
 
   const handleAddChild = () => {
     if (!primarySelectedId) return;
@@ -95,6 +109,28 @@ export function App() {
     setLinkingFromId(
       linkingFromId === primarySelectedId ? null : primarySelectedId
     );
+  };
+
+  const handleSelectColor = (color: string) => {
+    if (!primarySelectedId) return;
+    if (selectedNodeIds.length > 1) {
+      setNodesBranchColor(selectedNodeIds, color);
+    } else {
+      setNodeBranchColor(primarySelectedId, color);
+    }
+  };
+
+  const handleDeleteSelected = () => {
+    if (!canDelete) return;
+    const nextId =
+      selectedNodeIds.length > 1
+        ? deleteNodes(selectedNodeIds)
+        : primarySelectedId && primarySelectedId !== rootId
+          ? deleteNode(primarySelectedId)
+          : null;
+    if (nextId) {
+      selectNode(nextId);
+    }
   };
 
   const handleSelectSearchResult = useCallback(
@@ -148,8 +184,10 @@ export function App() {
       contextToolbarProps={{
         hasSelection,
         canAddSibling,
+        canDelete,
         isLinking: linkingFromId !== null,
         isStyleOpen: activePopover === 'style',
+        selectedColor,
         onAddChild: handleAddChild,
         onAddSibling: handleAddSibling,
         onEdit: handleEditSelected,
@@ -158,10 +196,12 @@ export function App() {
           if (!primarySelectedId) return;
           setActivePopover(activePopover === 'style' ? null : 'style');
         },
+        onSelectColor: handleSelectColor,
         onSuggestIdeas: () => {
           if (!primarySelectedId) return;
           setActivePopover(activePopover === 'ai' ? null : 'ai');
         },
+        onDelete: handleDeleteSelected,
       }}
       canvasControlsProps={{
         zoom: viewport.zoom,

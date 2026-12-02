@@ -23,6 +23,7 @@ describe('Phase 1: Application Shell', () => {
     expect(screen.getByRole('button', { name: /child/i })).toBeDisabled();
     expect(screen.getByRole('button', { name: /sibling/i })).toBeDisabled();
     expect(screen.getByRole('button', { name: /suggest ideas/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /^delete$/i })).toBeDisabled();
 
     expect(
       screen.getByRole('group', { name: /canvas zoom and view controls/i })
@@ -43,6 +44,7 @@ describe('Phase 1: Application Shell', () => {
         contextToolbarProps={{
           hasSelection: true,
           canAddSibling: true,
+          canDelete: true,
         }}
       />
     );
@@ -52,6 +54,10 @@ describe('Phase 1: Application Shell', () => {
     expect(screen.getByRole('button', { name: /edit/i })).toBeEnabled();
     expect(screen.getByRole('button', { name: /link/i })).toBeEnabled();
     expect(screen.getByRole('button', { name: /suggest ideas/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /^delete$/i })).toBeEnabled();
+    expect(
+      screen.getByRole('group', { name: /branch color/i })
+    ).toBeInTheDocument();
   });
 
   it('keeps sibling disabled when root is selected', () => {

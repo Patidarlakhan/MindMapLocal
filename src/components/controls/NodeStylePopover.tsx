@@ -52,6 +52,7 @@ export function NodeStylePopover({ nodeId, onClose }: NodeStylePopoverProps) {
   const setNodeStyle = useMindMapStore((s) => s.setNodeStyle);
   const setNodesStyle = useMindMapStore((s) => s.setNodesStyle);
   const setNodeBranchColor = useMindMapStore((s) => s.setNodeBranchColor);
+  const setNodesBranchColor = useMindMapStore((s) => s.setNodesBranchColor);
   const resetNodeStyle = useMindMapStore((s) => s.resetNodeStyle);
 
   if (!node) return null;
@@ -215,8 +216,9 @@ export function NodeStylePopover({ nodeId, onClose }: NodeStylePopoverProps) {
               type="button"
               aria-label={`Color ${hex}`}
               onClick={() => {
-                applyStyle({ borderColor: hex });
-                if (targetIds.length === 1 && !isRoot && node.parentId === rootId) {
+                if (targetIds.length > 1) {
+                  setNodesBranchColor(targetIds, hex);
+                } else {
                   setNodeBranchColor(nodeId, hex);
                 }
               }}

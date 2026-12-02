@@ -626,13 +626,47 @@ export function updateNodeBranchColor(
   nodeId: NodeId,
   color: string
 ): MindMapDocument {
-  if (!doc.nodes[nodeId] || nodeId === doc.rootId) return doc;
+  const targetNode = doc.nodes[nodeId];
+  if (!targetNode) return doc;
   const now = new Date().toISOString();
   return produce(doc, (draft) => {
     const target = draft.nodes[nodeId];
     if (!target) return;
-    target.branchColor = color;
+    if (nodeId === draft.rootId) {
+      target.style = { ...(target.style ?? {}), borderColor: color };
+    } else {
+      target.branchColor = color;
+      if (target.style?.borderColor) {
+        delete target.style.borderColor;
+      }
+    }
     target.updatedAt = now;
+    draft.updatedAt = now;
+  });
+}
+
+export function updateNodesBranchColorBatch(
+  doc: MindMapDocument,
+  nodeIds: NodeId[],
+  color: string
+): MindMapDocument {
+  const validIds = nodeIds.filter((id) => Boolean(doc.nodes[id]));
+  if (validIds.length === 0) return doc;
+  const now = new Date().toISOString();
+  return produce(doc, (draft) => {
+    for (const id of validIds) {
+      const target = draft.nodes[id];
+      if (!target) continue;
+      if (id === draft.rootId) {
+        target.style = { ...(target.style ?? {}), borderColor: color };
+      } else {
+        target.branchColor = color;
+        if (target.style?.borderColor) {
+          delete target.style.borderColor;
+        }
+      }
+      target.updatedAt = now;
+    }
     draft.updatedAt = now;
   });
 }

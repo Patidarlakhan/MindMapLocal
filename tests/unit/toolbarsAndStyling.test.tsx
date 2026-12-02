@@ -71,4 +71,40 @@ describe('Phase 8: Toolbars, Layout/Theme & Node Styling', () => {
     fireEvent.click(screen.getByRole('button', { name: /^undo$/i }));
     expect(rootEl.className).toContain('rounded-xl');
   });
+
+  it('changes branch & connector color via ContextToolbar swatches and deletes selected node via Delete button', () => {
+    const child = useMindMapStore.getState().addChild('n_root', 'PNG')!;
+    useUIStore.getState().selectNode(child);
+
+    render(<App />);
+
+    // Select a different branch color from the bottom toolbar swatches
+    const pinkSwatch = screen.getByRole('button', {
+      name: /set branch color #db2777/i,
+    });
+    fireEvent.click(pinkSwatch);
+    expect(pinkSwatch).toHaveAttribute('aria-pressed', 'true');
+
+    const pngNode = screen.getByRole('treeitem', { name: 'PNG' });
+    expect(pngNode.style.borderColor).toBe('rgb(219, 39, 119)');
+
+    const edgesLayer = screen.getByTestId('edges-layer');
+    const edgePath = edgesLayer.querySelector('path');
+    expect(edgePath?.getAttribute('stroke')).toBe('#db2777');
+
+    // Delete button deletes the selected non-root node
+    const deleteBtn = screen.getByRole('button', { name: /^delete$/i });
+    expect(deleteBtn).toBeEnabled();
+    fireEvent.click(deleteBtn);
+
+    expect(
+      screen.queryByRole('treeitem', { name: 'PNG' })
+    ).not.toBeInTheDocument();
+    // Root is now selected and Delete is disabled
+    expect(screen.getByRole('button', { name: /^delete$/i })).toBeDisabled();
+
+    // Undo restores the deleted node
+    fireEvent.click(screen.getByRole('button', { name: /^undo$/i }));
+    expect(screen.getByRole('treeitem', { name: 'PNG' })).toBeInTheDocument();
+  });
 });

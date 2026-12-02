@@ -274,13 +274,19 @@ export function MindMapNode({
                   ? '0 4px 14px rgba(20, 17, 34, 0.14)'
                   : '0 1px 3px rgba(15, 23, 42, 0.06)',
       }}
-      className={`group absolute top-0 left-0 max-w-[260px] ${shapeClass} border-solid text-center leading-snug whitespace-pre-wrap break-words select-none ${
+      className={`group absolute top-0 left-0 w-max ${shapeClass} border-solid text-center leading-snug whitespace-pre-wrap break-words select-none ${
         isDragging
           ? 'transition-shadow duration-150'
           : 'transition-[transform,box-shadow] duration-150 ease-out'
       } ${
         isEditing ? 'cursor-text' : 'cursor-pointer'
-      } ${isRoot ? 'px-6 py-2.5' : depth === 1 ? 'px-5 py-2' : 'px-4 py-1.5'}`}
+      } ${
+        isRoot
+          ? 'max-w-[320px] px-7 py-2.5'
+          : depth === 1
+            ? 'max-w-[240px] px-5 py-2'
+            : 'max-w-[220px] px-4 py-1.5'
+      }`}
     >
       {isEditing ? (
         <div className="inline-grid items-center justify-items-center min-w-[48px]">
