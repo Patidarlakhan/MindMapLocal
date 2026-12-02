@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "./themes.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--canvas-bg);
+    color: var(--surface-fg);
+  }
+}
+
+.canvas-dot-grid {
+  background-color: var(--canvas-bg);
+  background-image: radial-gradient(
+    circle,
+    var(--canvas-dot) 1.25px,
+    transparent 1.25px
+  );
+  background-size: 24px 24px;
+}
+

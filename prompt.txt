@@ -1,0 +1,371 @@
+# Role: Senior Software Architect & Technical Lead
+
+You are acting as a Senior Software Architect, System Designer, and Technical Lead.
+
+I want to build a professional, interactive **Mind Mapping Web Application**, inspired by the attached reference screenshot.
+
+Your responsibility is to help me design and architect this application properly before writing any code.
+
+**IMPORTANT: Do not start implementation immediately. Planning, architecture design, technical evaluation, and plan verification must happen first. Implementation will happen incrementally, only when I explicitly instruct you to proceed.**
+
+---
+
+# 1. Product Vision
+
+Build a modern, interactive, browser-based mind mapping application.
+
+The application should provide a visual canvas where users can create, edit, organize, connect, and export mind maps.
+
+Refer to the attached screenshot for the expected UI/UX direction.
+
+The application should have:
+
+- A large, interactive canvas.
+- A central idea/node.
+- Multiple branches and sub-branches.
+- Different colors for different branches.
+- Rounded rectangular nodes.
+- Curved connecting lines.
+- Drag-and-drop node positioning.
+- Inline text editing.
+- Dynamic branch creation.
+- Zooming and panning.
+- Undo and redo.
+- Export functionality.
+- Layout and theme customization.
+
+The design should be clean, minimal, modern, and intuitive.
+
+# 2. Expected Features
+
+Analyze and plan the following features.
+
+### A. Mind Map Canvas
+- Infinite or large scrollable canvas.
+- Central root node.
+- Parent-child node relationships.
+- Multiple levels of nested branches.
+- Curved connectors between nodes.
+- Automatic positioning and layout.
+- Manual node positioning.
+- Drag-and-drop support.
+- Zoom in/out and canvas navigation.
+- Fit-to-screen functionality.
+
+### B. Node Management
+- Create child nodes.
+- Create sibling nodes.
+- Delete nodes.
+- Rename nodes.
+- Edit nodes inline.
+- Move nodes between branches.
+- Collapse and expand branches.
+- Select individual nodes.
+- Multi-node selection, if appropriate.
+
+### C. Keyboard Shortcuts
+
+Plan keyboard interactions similar to professional mind mapping applications.
+
+Examples:
+
+- Enter: Add sibling.
+- Tab: Add child.
+- Double-click: Edit node.
+- Delete/Backspace: Delete selected node.
+- Escape: Cancel editing or selection.
+
+Consider platform-specific keyboard behavior.
+
+### D. Connectors and Styling
+- Different colors for branches.
+- Dynamic connector colors based on parent branches.
+- Rounded connectors.
+- Different node shapes and styles.
+- Customizable font sizes.
+- Text formatting.
+- Node background and border customization.
+
+### E. Toolbar and Controls
+
+The interface should include:
+
+**Top toolbar:**
+- Application menu.
+- Undo.
+- Redo.
+- Layout and theme.
+- Export.
+
+**Bottom contextual toolbar:**
+- Add Child.
+- Add Sibling.
+- Edit.
+- Link.
+- Suggest Ideas.
+
+**Canvas controls:**
+- Zoom in.
+- Zoom out.
+- Fit to screen.
+- Fullscreen.
+
+### F. Export Functionality
+
+Support exporting mind maps in:
+
+- PNG
+- SVG
+- PDF
+- Markdown
+
+Evaluate the most suitable technical approach for each export format.
+
+### G. Additional Features
+
+Evaluate the architecture and complexity of:
+
+- Auto-layout.
+- Multiple mind map layouts.
+- Dark and light themes.
+- Autosave.
+- Local persistence.
+- Import and export of mind map data.
+- Search nodes.
+- AI-powered idea suggestions.
+
+Do not assume all features need to be implemented in the first release. Prioritize them appropriately.
+
+---
+
+# 3. Mandatory Planning Phase
+
+Before writing any code, complete the following steps.
+
+## Step 1: Understand the Existing Environment
+
+First, inspect the existing project.
+
+Determine:
+
+- Existing framework and technology stack.
+- Current folder structure.
+- Existing dependencies.
+- Existing application architecture.
+- Whether this is a new project or an existing application.
+
+Do not modify or delete existing files.
+
+If the project is empty, propose an appropriate initial structure.
+
+## Step 2: Technology Stack Evaluation
+
+Evaluate and recommend the most suitable technologies.
+
+Consider:
+
+- Frontend framework: React / Next.js.
+- Language: TypeScript.
+- Canvas and graph rendering: React Flow or suitable alternatives.
+- State management: Zustand or alternatives.
+- Styling: Tailwind CSS.
+- Icons: Lucide.
+- Backend: Node.js / Next.js API routes, if required.
+- Database: PostgreSQL, if required.
+- Local persistence: IndexedDB or alternatives.
+
+Do not blindly select these technologies.
+
+Explain:
+1. Why a technology is suitable.
+2. Its advantages.
+3. Its disadvantages.
+4. Whether it is necessary for the MVP.
+5. Possible alternatives.
+
+Pay particular attention to whether React Flow is sufficient for implementing a professional mind mapping experience or whether a custom canvas/layout engine would be more appropriate.
+
+## Step 3: Architecture Design
+
+Design the complete application architecture.
+
+Cover:
+
+1. Frontend architecture.
+2. Component architecture.
+3. State management architecture.
+4. Node and edge management.
+5. Canvas rendering.
+6. Layout engine.
+7. Keyboard event management.
+8. Undo/redo architecture.
+9. Export architecture.
+10. Persistence architecture.
+11. Backend architecture, if needed.
+
+Explain how the different components communicate.
+
+## Step 4: Data Model Design
+
+Propose the data structure for mind maps.
+
+Consider:
+
+- MindMap
+- Node
+- Edge
+- Parent-child relationships.
+- Node positions.
+- Branch colors.
+- Node styles.
+- Metadata.
+- Viewport information.
+
+Provide sample JSON representing a mind map with multiple levels of nested branches.
+
+The data model must support future expansion without requiring major architectural changes.
+
+## Step 5: UI/UX Architecture
+
+Break the UI into reusable components.
+
+For example:
+
+- AppLayout
+- TopToolbar
+- MindMapCanvas
+- MindMapNode
+- MindMapEdge
+- ContextToolbar
+- CanvasControls
+- ExportDialog
+- ThemeSelector
+
+Explain the responsibility of each component and how they interact.
+
+Also describe the user interaction flow for:
+
+- Creating a mind map.
+- Adding a child node.
+- Adding a sibling node.
+- Editing a node.
+- Moving a node.
+- Exporting a mind map.
+
+## Step 6: Development Roadmap
+
+Divide implementation into small, independently testable phases.
+
+Suggested structure:
+
+**Phase 1:** Project setup and application shell.
+
+**Phase 2:** Canvas rendering and central node.
+
+**Phase 3:** Node creation and hierarchical relationships.
+
+**Phase 4:** Node editing and keyboard shortcuts.
+
+**Phase 5:** Drag-and-drop and connectors.
+
+**Phase 6:** Automatic layout engine.
+
+**Phase 7:** Undo/redo and state management.
+
+**Phase 8:** Toolbar and canvas controls.
+
+**Phase 9:** Export functionality.
+
+**Phase 10:** Persistence and autosave.
+
+**Phase 11:** Themes, UI polish, and advanced features.
+
+You may modify these phases based on your architectural assessment.
+
+For every phase, specify:
+- Objective.
+- Features included.
+- Files/components affected.
+- Dependencies.
+- Implementation approach.
+- Acceptance criteria.
+- Testing strategy.
+- Potential risks.
+
+---
+
+# 4. Architecture Verification (Mandatory Gate)
+
+After completing the planning phase, conduct a critical review of your own proposed architecture.
+
+Act as an independent senior engineer reviewing another engineer's design.
+
+Verify:
+
+1. Whether the selected technologies are appropriate.
+2. Whether the data model supports nested branches.
+3. Whether node relationships are properly represented.
+4. Whether undo/redo will work reliably.
+5. Whether keyboard shortcuts will conflict with text editing.
+6. Whether canvas performance will scale.
+7. Whether export formats are technically feasible.
+8. Whether the architecture supports future features.
+9. Whether unnecessary complexity has been introduced.
+10. Whether the development phases have manageable dependencies.
+
+Identify architectural weaknesses and propose improvements.
+
+If there are multiple viable approaches, compare them and recommend one with clear reasoning.
+
+Do not hide uncertainties or unresolved technical decisions.
+
+---
+
+# 5. Strict Execution Protocol
+
+This is the most important instruction.
+
+**You MUST NOT implement anything during the initial planning stage.**
+
+Follow this workflow:
+
+### Stage A: Planning
+Inspect the project and produce the complete architecture and implementation roadmap.
+
+### Stage B: Verification
+Critically review the architecture, identify issues, and present the revised final plan.
+
+### Stage C: Approval
+Stop and wait for my explicit approval.
+
+Do not:
+- Create application components.
+- Install dependencies.
+- Modify configuration files.
+- Generate boilerplate code.
+- Create database schemas.
+- Execute implementation tasks.
+- Make changes to the existing project.
+
+You may inspect existing files and run non-destructive diagnostic commands when necessary.
+
+### Stage D: Incremental Implementation
+ 
+Only after I explicitly approve the architecture, start implementation.
+
+Even then, follow these rules:
+
+1. Implement only the phase I explicitly authorize.
+2. Do not automatically proceed to the next phase.
+3. Before implementation, explain what you intend to build.
+4. Implement the approved phase.
+5. Run relevant tests.
+6. Review the code for errors and architectural consistency.
+7. Report files created or modified.
+8. Explain what has been completed and what remains.
+9. Stop and wait for my next instruction.
+
+Never assume approval of one phase means approval of all remaining phases.
+
+---
+
